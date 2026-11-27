@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4efe4">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d1711">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F2EEE4">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0E1412">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -220,6 +220,261 @@ body.agopen #ag{display:flex;flex-direction:column;max-height:88vh;max-height:88
 /* حركة أقل لمن يفضّل ذلك */
 @media (prefers-reduced-motion:reduce){.btn:active,.tile:active,.chip:active,.itm-main:active,.icobtn:active,nav button:active{transform:none}#agfab{transition:none}}
 </style>
+<style id="ds-tokens">
+/* =====================================================================
+   ds-tokens  —  paste as the LAST <style id="ds-tokens"> inside <head>
+   (after <style id="ux3">). Nothing else in the file is touched yet.
+   Theme switch:  <html data-theme="dark|light|dim">  (none = follow system)
+   Default when system has no preference: dark.
+   ===================================================================== */
+
+/* ---------- 1) Theme-independent tokens ---------- */
+:root:root{
+  /* type scale */
+  --fs-xs:12px; --fs-sm:14px; --fs-md:16px; --fs-lg:20px; --fs-xl:28px;
+  --lh-body:1.7; --lh-head:1.3;
+  /* 8px spacing grid */
+  --sp-1:8px; --sp-2:16px; --sp-3:24px; --sp-4:32px; --sp-5:48px;
+  /* 3 radius sizes */
+  --r-s:10px; --r-m:14px; --r-l:20px;
+  /* icons: 24px, 1.75 stroke, one style */
+  --ic-size:24px; --ic-stroke:1.75;
+  /* touch + motion */
+  --tap:48px; --t-fast:150ms; --t-mid:220ms;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  /* font */
+  --font:Cairo,Tajawal,"IBM Plex Sans Arabic",-apple-system,"SF Arabic","Geeza Pro",Tahoma,Arial,sans-serif;
+}
+
+/* ---------- 2) DARK  (default "night comfort") ---------- */
+:root:root{
+  color-scheme:dark;
+  --ds-bg:#0E1412;
+  --ds-s1:#151D19;  --ds-s2:#1B2520;  --ds-s3:#222D27;
+  --ds-line:rgba(228,234,230,.10);  --ds-line-strong:rgba(228,234,230,.18);
+  --ds-tx:#E4EAE6;  --ds-mu:#9AA7A0;
+  --ds-pr:#5CC9A0;  --ds-on-pr:#08130E;  --ds-pr-soft:rgba(92,201,160,.14);
+  --ds-cust:#6FC59A; --ds-cust-soft:rgba(111,197,154,.16);
+  --ds-prod:#D6A95C; --ds-prod-soft:rgba(214,169,92,.16);
+  --ds-map:#86AEDB;  --ds-map-soft:rgba(134,174,219,.16);
+  --ds-debt:#E0877F; --ds-debt-soft:rgba(224,135,127,.16); --ds-on-debt:#1A0B0A;
+  --ds-rep:#A996D0; --ds-trk:#6DBDB3; --ds-msg:#8E9AD6; --ds-set:#A3AEB6; --ds-imp:#C9B26B;
+  --ds-scrim:rgba(5,8,7,.62);
+  --ds-ring:rgba(92,201,160,.35);
+  --ds-sheet-edge:0 -1px 0 var(--ds-line-strong);   /* 1px edge, no glow */
+}
+
+/* ---------- 3) LIGHT (warm off-white, never #fff) ---------- */
+@media (prefers-color-scheme:light){
+  :root:root:not([data-theme]){
+    color-scheme:light;
+    --ds-bg:#F2EEE4;
+    --ds-s1:#F9F6EF;  --ds-s2:#EFEADD;  --ds-s3:#E6E0D0;
+    --ds-line:rgba(30,41,35,.12);  --ds-line-strong:rgba(30,41,35,.22);
+    --ds-tx:#1E2923;  --ds-mu:#59645D;
+    --ds-pr:#1B7556;  --ds-on-pr:#F7FAF6;  --ds-pr-soft:rgba(27,117,86,.11);
+    --ds-cust:#17694D; --ds-cust-soft:rgba(23,105,77,.10);
+    --ds-prod:#7D5208; --ds-prod-soft:rgba(125,82,8,.10);
+    --ds-map:#2A5F94;  --ds-map-soft:rgba(42,95,148,.10);
+    --ds-debt:#A8352B; --ds-debt-soft:rgba(168,53,43,.10); --ds-on-debt:#FBF3F1;
+    --ds-rep:#5B3F94; --ds-trk:#0F6B63; --ds-msg:#3B4AA0; --ds-set:#4A545C; --ds-imp:#7A5A0F;
+    --ds-scrim:rgba(30,41,35,.38);
+    --ds-ring:rgba(27,117,86,.32);
+  }
+}
+:root:root[data-theme="light"]{
+  color-scheme:light;
+  --ds-bg:#F2EEE4;
+  --ds-s1:#F9F6EF;  --ds-s2:#EFEADD;  --ds-s3:#E6E0D0;
+  --ds-line:rgba(30,41,35,.12);  --ds-line-strong:rgba(30,41,35,.22);
+  --ds-tx:#1E2923;  --ds-mu:#59645D;
+  --ds-pr:#1B7556;  --ds-on-pr:#F7FAF6;  --ds-pr-soft:rgba(27,117,86,.11);
+  --ds-cust:#17694D; --ds-cust-soft:rgba(23,105,77,.10);
+  --ds-prod:#7D5208; --ds-prod-soft:rgba(125,82,8,.10);
+  --ds-map:#2A5F94;  --ds-map-soft:rgba(42,95,148,.10);
+  --ds-debt:#A8352B; --ds-debt-soft:rgba(168,53,43,.10); --ds-on-debt:#FBF3F1;
+  --ds-rep:#5B3F94; --ds-trk:#0F6B63; --ds-msg:#3B4AA0; --ds-set:#4A545C; --ds-imp:#7A5A0F;
+  --ds-scrim:rgba(30,41,35,.38);
+  --ds-ring:rgba(27,117,86,.32);
+}
+
+/* ---------- 4) EXTRA DIM (night driving, lower contrast) ---------- */
+:root:root[data-theme="dim"]{
+  color-scheme:dark;
+  --ds-bg:#0A0F0D;
+  --ds-s1:#0F1613;  --ds-s2:#141C18;  --ds-s3:#19221D;
+  --ds-line:rgba(180,190,184,.09);  --ds-line-strong:rgba(180,190,184,.15);
+  --ds-tx:#B4BEB8;  --ds-mu:#84908A;
+  --ds-pr:#4DA583;  --ds-on-pr:#07110C;  --ds-pr-soft:rgba(77,165,131,.14);
+  --ds-cust:#5FA683; --ds-cust-soft:rgba(95,166,131,.14);
+  --ds-prod:#B48D4D; --ds-prod-soft:rgba(180,141,77,.14);
+  --ds-map:#7092B8;  --ds-map-soft:rgba(112,146,184,.14);
+  --ds-debt:#CC847D; --ds-debt-soft:rgba(204,132,125,.14); --ds-on-debt:#160A09;
+  --ds-rep:#8E7DB2; --ds-trk:#5C9E96; --ds-msg:#7983B5; --ds-set:#87929A; --ds-imp:#A89558;
+  --ds-scrim:rgba(3,5,4,.7);
+  --ds-ring:rgba(77,165,131,.32);
+}
+
+/* ---------- 5) Legacy aliases ----------
+   The existing CSS/JS templates read these names (--bg, --surf, --pr ...).
+   Pointing them at the new tokens re-colors the whole app without touching
+   any markup. var() is resolved live, so switching theme updates everything. */
+:root:root{
+  --bg:var(--ds-bg);
+  --surf:var(--ds-s1);  --surf2:var(--ds-s2);  --card:var(--ds-s1);
+  --line:var(--ds-line);
+  --tx:var(--ds-tx);    --mu:var(--ds-mu);
+  --pr:var(--ds-pr);    --pr2:var(--ds-pr);  --prt:var(--ds-on-pr);  --prl:var(--ds-pr-soft);
+  --acc:var(--ds-line-strong);  --accl:var(--ds-s2);   /* old gold accent -> quiet neutral */
+  --ring:var(--ds-ring);  --dot:transparent;
+  --red:var(--ds-debt);  --redl:var(--ds-debt-soft);  --redt:var(--ds-on-debt);
+  --grn:var(--ds-cust);  --grnl:var(--ds-cust-soft);
+  --amb:var(--ds-prod);  --ambl:var(--ds-prod-soft);
+  --blu:var(--ds-map);   --blul:var(--ds-map-soft);
+  --c-cust:var(--ds-cust); --c-prod:var(--ds-prod); --c-map:var(--ds-map);
+  --c-debt:var(--ds-debt); --c-rep:var(--ds-rep);   --c-trk:var(--ds-trk);
+  --c-msg:var(--ds-msg);   --c-set:var(--ds-set);   --c-imp:var(--ds-imp);
+  --c-cust-bg:var(--ds-cust-soft);
+  --sh:none;                     /* no glow, no heavy shadow: borders do the job */
+  --r:var(--r-l);  --r2:var(--r-m);
+}
+
+/* ---------- 6) Base reset layer (kills the neon / glow from the "enh" layer) ---------- */
+html{background:var(--ds-bg)}
+body{
+  background:var(--ds-bg);background-image:none;color:var(--ds-tx);
+  font-family:var(--font);font-size:var(--fs-md);line-height:var(--lh-body);
+}
+.btn:not(.t):not(.dg){box-shadow:none}           /* removes the glow ring on primary buttons */
+nav,#sheet,#ag,.foot{box-shadow:var(--ds-sheet-edge)}
+nav button.on svg{filter:none}                   /* removes drop-shadow glow on active tab */
+#agfab{box-shadow:none;border:1px solid var(--ds-line-strong)}
+#scrim,#agsc{background:var(--ds-scrim)}
+#toast{background:var(--ds-s3);color:var(--ds-tx);border:1px solid var(--ds-line-strong);box-shadow:none}
+.hero{background:var(--ds-s2);color:var(--ds-tx);border:1px solid var(--ds-line)}   /* no bright gradient */
+.hero .mu{color:var(--ds-mu)}
+.pp{background:var(--ds-pr);color:var(--ds-on-pr)!important}
+.num,.bigbal,.amt,.pill,.kpi .v{font-variant-numeric:tabular-nums}
+strong,b{font-weight:700}                        /* real weight from Cairo, no faux bold */
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+
+/* ---------- 7) Fix: hero card (Today) used light-on-green inline colors ---------- */
+.hero a.btn[style*="var(--surf)"]{background:var(--ds-pr)!important;color:var(--ds-on-pr)!important}
+.hero button.btn[style*="var(--prt)"]{background:var(--ds-s3)!important;color:var(--ds-tx)!important;box-shadow:none!important}
+.hero button[aria-label="إخفاء"]{background:var(--ds-s3)!important;color:var(--ds-mu)!important}
+
+</style>
+<style id="ds-components">
+/* ===== 8) Components: type, surfaces, buttons, forms, nav, sheets, icons ===== */
+h1{font-size:var(--fs-xl);font-weight:800;line-height:var(--lh-head)}
+h2{font-size:var(--fs-md);font-weight:700;color:var(--ds-mu);margin:var(--sp-3) 2px var(--sp-1)}
+h2::before{display:none}
+.sub,.sb,.mu,.hs{color:var(--ds-mu)}
+.mu{font-size:var(--fs-sm);line-height:var(--lh-body)}
+.sh,.topbar{background:var(--ds-bg);border-bottom:1px solid var(--ds-line)}
+.card,.item,.kpi,.alert,.tile{background:var(--ds-s1);border:1px solid var(--ds-line);border-radius:var(--r-l);box-shadow:none}
+.card{padding:var(--sp-2);margin-bottom:var(--sp-2)}
+.herobox{border-top:1px solid var(--ds-line)}
+.hn{font-size:var(--fs-lg);font-weight:800}
+.alert.red{background:var(--ds-debt-soft);border-color:transparent}
+.alert.amb{background:var(--ds-prod-soft);border-color:transparent}
+.alert.blu{background:var(--ds-map-soft);border-color:transparent}
+.alert.grn{background:var(--ds-cust-soft);border-color:transparent}
+/* buttons: solid = the ONE main action; everything else quiet */
+.btn{min-height:var(--tap);border-radius:var(--r-m);font-weight:700;font-size:var(--fs-md)}
+.btn:not(.t):not(.dg){background:var(--ds-pr-soft);color:var(--ds-pr)}
+main>.btn:not(.t):not(.dg),main>.row>.btn:not(.t):not(.dg),.pad-foot .btn:not(.t),.foot .btn:not(.t),#sheet .btn:not(.t):not(.dg):not(.dgb),#ag .btn:not(.t){background:var(--ds-pr);color:var(--ds-on-pr)}
+.btn.t{background:var(--ds-s2);color:var(--ds-tx);border:1px solid var(--ds-line)}
+.btn.dg{background:transparent;color:var(--ds-debt);border:1px solid color-mix(in srgb,var(--ds-debt) 45%,transparent)}
+.btn.btn.dgb{background:var(--ds-debt);color:var(--ds-on-debt)}
+.linkbtn{color:var(--ds-pr)}
+.chip{background:var(--ds-s2);border:1px solid var(--ds-line);color:var(--ds-tx);min-height:44px}
+.chip.on{background:var(--ds-pr-soft);color:var(--ds-pr);border-color:color-mix(in srgb,var(--ds-pr) 45%,transparent)}
+.pill{font-weight:700;border-radius:999px}
+.pill.red{background:var(--ds-debt-soft);color:var(--ds-debt)}
+.pill.grn{background:var(--ds-cust-soft);color:var(--ds-cust)}
+.pill.amb{background:var(--ds-prod-soft);color:var(--ds-prod)}
+.pill.blu{background:var(--ds-map-soft);color:var(--ds-map)}
+.pill.gray{background:var(--ds-s2);color:var(--ds-mu)}
+.icobtn{width:var(--tap);height:var(--tap);background:var(--ds-s2);color:var(--ds-tx);border:1px solid var(--ds-line);border-radius:var(--r-m)}
+.item{border-radius:var(--r-l)}
+.item .nm{font-size:var(--fs-md);font-weight:700}
+/* forms */
+input,select,textarea{background:var(--ds-s2);border:1px solid var(--ds-line-strong);border-radius:var(--r-m);color:var(--ds-tx);min-height:var(--tap);font-size:16px}
+input::placeholder,textarea::placeholder{color:var(--ds-mu);opacity:.85}
+input:focus,select:focus,textarea:focus{border-color:var(--ds-pr);box-shadow:0 0 0 3px var(--ds-ring)}
+label.lb{font-size:var(--fs-sm);color:var(--ds-mu);font-weight:600}
+input[type=tel],a[href^="tel"]{font-variant-numeric:tabular-nums}
+.pad-foot{position:sticky;bottom:0;z-index:30;margin:0 -14px;padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));background:var(--ds-bg);border-top:1px solid var(--ds-line)}
+.pad-foot .btn{margin:0}
+/* tiles & numbers */
+.tile .ti{background:var(--ds-s3);color:var(--ds-tx)}
+.tile.pri{background:var(--ds-pr);color:var(--ds-on-pr);border-color:transparent}
+.tile.pri .ti{background:rgba(0,0,0,.14);color:var(--ds-on-pr)}
+.grid2>.tile[onclick*="'map'"] .ti{color:var(--ds-map);background:var(--ds-map-soft)}
+.grid2>.tile[onclick*="'prod'"] .ti{color:var(--ds-prod);background:var(--ds-prod-soft)}
+.grid2>.tile[onclick*="'debts'"] .ti{color:var(--ds-debt);background:var(--ds-debt-soft)}
+.grid2>.tile[onclick*="'cust'"] .ti{color:var(--ds-cust);background:var(--ds-cust-soft)}
+.kpi{border-inline-start:3px solid var(--ds-line-strong)}
+.kpi .v{color:var(--ds-tx)}
+.kpi .v.red{color:var(--ds-debt)}
+.bigbal{font-size:34px;font-weight:800;line-height:1.2}
+.amt{font-size:44px;color:var(--ds-tx)}
+.keypad button{background:var(--ds-s2);border:1px solid var(--ds-line);color:var(--ds-tx)}
+.seg{background:var(--ds-s2);border:1px solid var(--ds-line)}
+.seg button.on{background:var(--ds-pr-soft);color:var(--ds-pr);box-shadow:none}
+/* bottom nav: whole-button soft pill + label */
+nav{background:var(--ds-s1);border-top:1px solid var(--ds-line);box-shadow:none;gap:4px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}
+nav button{border-radius:var(--r-m);color:var(--ds-mu);font-size:var(--fs-xs)}
+nav svg{stroke-width:1.75}
+nav button.on{background:var(--ds-pr-soft);color:var(--ds-pr);font-weight:800}
+nav button.on svg{width:22px;height:22px;padding:0;background:none;filter:none;stroke-width:2}
+/* sheets, assistant, toast */
+#sheet,#ag{background:var(--ds-s2);border-top:1px solid var(--ds-line-strong);border-radius:var(--r-l) var(--r-l) 0 0;box-shadow:none}
+.grab{background:var(--ds-line-strong)}
+#agfab{width:var(--tap);height:var(--tap);background:var(--ds-s3);color:var(--ds-pr)}
+.msgp,.axc,.agchips button,.agin input{background:var(--ds-s3);color:var(--ds-tx)}
+.agsg{background:var(--ds-pr-soft)}
+#aichat .card{border-radius:var(--r-m);line-height:1.8}
+.row:has(#aiin){position:sticky;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:5;background:var(--ds-bg);padding:8px 0}
+/* empty + skeleton */
+.empty{color:var(--ds-mu)}
+.sk{background:linear-gradient(90deg,var(--ds-s2),var(--ds-s3),var(--ds-s2));background-size:200% 100%;animation:dsk 1.4s linear infinite;border-radius:var(--r-m);min-height:16px}
+@keyframes dsk{to{background-position:-200% 0}}
+/* icons (inline SVG swapped in for emoji) */
+.ic{display:inline-flex;width:20px;height:20px;flex:none;vertical-align:-4px;margin-inline-end:6px}
+.ic svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.btn .ic,.ti .ic,.icobtn .ic,.qb .ic,.tile .ic{margin:0}
+.ti .ic,.icobtn .ic,.tile .ic{width:24px;height:24px}
+.chip .ic,.agchips .ic,.pill .ic{width:16px;height:16px;margin-inline-end:4px}
+.empty .ico{display:flex;justify-content:center;color:var(--ds-mu)}
+.empty .ico .ic{width:44px;height:44px;margin:0 0 4px}
+/* map: calmer markers, popups, tiles */
+.mk{border-color:#E4EAE6}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--ds-s2);color:var(--ds-tx)}
+.leaflet-popup-content{color:var(--ds-tx)}
+.leaflet-tile-pane{filter:brightness(.78) saturate(.85)}
+:root:root[data-theme="light"] .leaflet-tile-pane{filter:none}
+:root:root[data-theme="dim"] .leaflet-tile-pane{filter:brightness(.6) saturate(.75)}
+@media (prefers-color-scheme:light){:root:root:not([data-theme]) .leaflet-tile-pane{filter:none}}
+
+</style>
+<script>
+(function(){try{var t=localStorage.getItem('fs_theme');if(t&&t!=='auto')document.documentElement.setAttribute('data-theme',t)}catch(_){}})();
+function themeNow(){try{return localStorage.getItem('fs_theme')||'auto'}catch(_){return'auto'}}
+function setTheme(k){try{k==='auto'?localStorage.removeItem('fs_theme'):localStorage.setItem('fs_theme',k)}catch(_){}
+  var h=document.documentElement;k==='auto'?h.removeAttribute('data-theme'):h.setAttribute('data-theme',k);
+  var bg=getComputedStyle(h).getPropertyValue('--ds-bg').trim();
+  document.querySelectorAll('meta[name=theme-color]').forEach(function(m){if(!m.dataset.o)m.dataset.o=m.getAttribute('content');m.setAttribute('content',k==='auto'?m.dataset.o:bg)});
+  if(typeof hap==='function')hap(10);if(typeof render==='function')render()}
+function askSheet(title,msg,okLabel,call){var q=function(x){return String(x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+  openSheet('<h2 style="margin:0 0 8px;color:var(--ds-tx)">'+q(title)+'</h2><p class="mu" style="margin:0 0 16px">'+q(msg)+'</p><button class="btn dgb" onclick="closeSheet();'+q(call)+'">'+q(okLabel)+'</button><button class="btn t" onclick="closeSheet()">لأ، رجوع</button>')}
+function routeSheet(b){var q=function(x){return String(x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+  openSheet('<h2 style="margin:0 0 4px;color:var(--ds-tx)">مسار الجولة</h2><p class="mu" style="margin:0 0 14px">'+q(b.dataset.n)+' قرى، من '+q(b.dataset.from)+'</p><a class="btn" target="_blank" rel="noopener" href="'+q(b.dataset.href)+'" onclick="closeSheet()">🧭 افتح المسار على جوجل مابس</a><button class="btn t" onclick="closeSheet();showTour()">🗺 الجولة على خريطة التطبيق</button><button class="btn t" onclick="closeSheet()">إغلاق</button>')}
+</script>
 </head>
 <body>
 <main id="main"></main>
@@ -259,7 +514,7 @@ function open_(c){v={tab:'cust',cid:c};render()}
 function balHTML(b){return b>0?`<span class="red">عليه ${M(b)}</span>`:b<0?`<span class="grn">ليه ${M(-b)}</span>`:'<span class="mu">مسدّد ✓</span>'}
 const back=(f,l)=>`<div class="topbar"><button class="backbtn" onclick="${f}">→ ${l||'رجوع'}</button></div>`;
 function hp(s){let h=5381;for(const c of String(s))h=(h*33+c.charCodeAt(0))>>>0;return String(h)}
-function lockView(){return `<h2>🔒 مندوب المبيعات</h2><input id="pin" type="password" inputmode="numeric" placeholder="الرقم السري" onkeydown="if(event.key==='Enter')unlock()"><button class="btn" onclick="unlock()">دخول</button>`}
+function lockView(){return `<h2>🔒 مندوب المبيعات</h2><input id="pin" type="password" inputmode="numeric" placeholder="الرقم السري" onkeydown="if(event.key==='Enter')unlock()"><button class="btn" onclick="unlock()">دخول</button><details class="mu" style="margin-top:18px"><summary>نسيت الرقم السري؟</summary><p style="margin-top:8px">بياناتك لسه محفوظة على الجهاز وماضاعتش، لكن الرقم السري نفسه مش بيترجع ومفيش طريقة نعرضه بيها. الحل الآمن: لو عندك ملف نسخة احتياطية، امسح بيانات الموقع من إعدادات المتصفح وبعدها استرجع الملف من (الإعدادات ← استرجاع من ملف). ومتمسحش أي حاجة قبل ما تتأكد إن النسخة الاحتياطية موجودة وتفتح.</p></details>`}
 function unlock(){if(hp($('pin').value)===S.pin){unl=true;render()}else toast('الرقم غلط')}
 function setPin(){const p=prompt('اكتب الرقم السري الجديد:');if(!p)return;S.pin=hp(p);save();unl=true;toast('تم تفعيل القفل');render()}
 function rmPin(){S.pin='';save();toast('تم إلغاء القفل');render()}
@@ -268,7 +523,7 @@ function avatar(name,seed){const p=String(name||'؟').trim().split(/\s+/);const 
 function screenHead(title,sub,act){return '<div class="sh"><div class="shrow"><div style="min-width:0"><h1>'+title+'</h1>'+(sub?'<div class="sub">'+sub+'</div>':'')+'</div>'+(act||'')+'</div></div>'}
 function openSheet(h){$('sheetBody').innerHTML=h;$('sheet').classList.toggle('open',true);$('scrim').classList.toggle('open',true)}
 function closeSheet(){$('sheet').classList.toggle('open',false);$('scrim').classList.toggle('open',false)}
-function moreView(){return screenHead('المزيد','الأدوات والإعدادات')+`
+function moreView(){return screenHead('المزيد','الأدوات والإعدادات')+`<label class="lb">مظهر التطبيق</label><div class="seg" role="group" aria-label="مظهر التطبيق">${[['auto','تلقائي'],['dark','داكن'],['light','فاتح'],['dim','خافت جدًا']].map(k=>`<button class="${themeNow()===k[0]?'on':''}" onclick="setTheme('${k[0]}')">${k[1]}</button>`).join('')}</div>
   <div class="grid2">
     <button class="tile" onclick="go('map')"><span class="ti">🗺️</span>الخريطة</button>
     <button class="tile" onclick="go('prod')"><span class="ti">📦</span>المنتجات</button>
@@ -278,6 +533,8 @@ function moreView(){return screenHead('المزيد','الأدوات والإع�
     <button class="tile" onclick="v={tab:'today',pg:'msg'};render()"><span class="ti">💬</span>رسائل جماعية</button>
     <button class="tile" onclick="v={tab:'cust',imp:1};render()"><span class="ti">📥</span>استيراد عملاء</button>
     <button class="tile" onclick="v={tab:'more',imgs:1};render()"><span class="ti">🖼️</span>الأسعار والكتالوج</button>
+    <button class="tile" onclick="v={tab:'more',exp:1};render()"><span class="ti">📤</span>تصدير Excel / CSV</button>
+    <button class="tile" onclick="exportVcf()"><span class="ti">📇</span>حفظ الأرقام في الموبايل</button>
     <button class="tile" onclick="v={tab:'today',pg:'set'};render()"><span class="ti">⚙️</span>الإعدادات والنسخ</button>
   </div>
   <p class="mu" style="margin:14px 2px">كل البيانات محفوظة على الموبايل ده. اعمل نسخة احتياطية من الإعدادات بانتظام.</p>`}
@@ -286,12 +543,13 @@ function render(){
   const navOf={cov:'cov',cust:'cust',today:'today',ai:'ai',more:'more',map:'more',prod:'more'};
   const act=v.pg==='set'?'more':v.pg?'today':(navOf[v.tab]||'today');
   ['cov','cust','today','ai','more'].forEach(t=>{const b=$('n-'+t);if(b)b.classList.toggle('on',act===t)});
-  const sub=!unl||!!(v.cid||v.order||v.cedit||v.addc||v.pf||v.stmt||v.inv||v.imp||v.bulk||v.pick);
+  const sub=!unl||!!(v.cid||v.order||v.cedit||v.addc||v.pf||v.stmt||v.inv||v.imp||v.bulk||v.pick||v.exp);
   const nv=$('nav');if(nv)nv.classList.toggle('hide',sub);
   let h;
   if(!unl)h=lockView();
   else if(v.imp)h=impView();
   else if(v.imgs)h=imgView();
+  else if(v.exp&&window.EXP)h=EXP.screen();
   else if(v.bulk)h=bulkView();
   else if(v.pick)h=pickView();
   else if(v.pg==='debts')h=debtsView();
@@ -319,7 +577,7 @@ function todayView(){
   const d=summary(),owed=S.customers.reduce((s,c)=>s+Math.max(bal(c.id),0),0),need=groups().filter(x=>x.cs.length&&x.st>=2).length,old=(S.customers.length+S.orders.length)>0&&Date.now()-S.lb>6048e5;
   const plan=aiTour();
   const next=S.tourHide===day0()?'<button class="linkbtn" style="display:block;margin:0 auto 10px" onclick="restoreTour()">↩ رجّع اقتراح الجولة</button>':plan.list.length
-    ?`<div class="card hero" style="position:relative"><button aria-label="إخفاء" onclick="hideTour()" style="position:absolute;top:10px;left:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.18);color:var(--prt);font-size:20px;cursor:pointer">✕</button><div class="mu" style="padding-left:48px">الخطوة الجاية${plan.pinned?' • اختيار المساعد 🤖':plan.alt?' • جولة بديلة':''}</div><div class="hn">ابدأ بجولة مركز ${e(plan.mz)}</div><div class="hs">${e(plan.list.map(x=>gname(x)).join(' • '))}</div><a class="btn" style="background:var(--surf);color:var(--pr);margin:12px 0 0;box-shadow:none" target="_blank" rel="noopener" href="${e(tourHref(plan.list))}">🧭 افتح المسار على الخرائط</a><button class="btn" style="background:transparent;color:var(--prt);box-shadow:inset 0 0 0 2px var(--prt);margin:8px 0 0" onclick="showTour()">🗺 كل عملاء الجولة على الخريطة</button><button class="btn" style="background:transparent;color:var(--prt);box-shadow:inset 0 0 0 2px var(--prt);margin:8px 0 0" onclick="nextTour()">🔄 جولة تانية</button></div>`
+    ?`<div class="card hero" style="position:relative"><button aria-label="إخفاء" onclick="hideTour()" style="position:absolute;top:10px;left:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.18);color:var(--prt);font-size:20px;cursor:pointer">✕</button><div class="mu" style="padding-left:48px">الخطوة الجاية${plan.pinned?' • اختيار المساعد 🤖':plan.alt?' • جولة بديلة':''}</div><div class="hn">ابدأ بجولة مركز ${e(plan.mz)}</div><div class="hs">${e(plan.list.map(x=>gname(x)).join(' • '))}</div><a class="btn" style="background:var(--surf);color:var(--pr);margin:12px 0 0;box-shadow:none" target="_blank" rel="noopener" href="${e(tourHref(plan.list))}">🧭 افتح المسار على الخرائط</a><div class="row" style="margin-top:8px;gap:8px"><button class="btn t sm" onclick="nextTour()">🔄 جولة تانية</button></div></div>`
     :`<div class="card" style="text-align:center"><div style="font-size:30px">🎉</div><b>مفيش قرى محتاجة زيارة دلوقتي</b><div class="mu">كل قرى عملائك اتزارت في مواعيدها</div></div>`;
   const rep=encodeURIComponent(`تقرير اليوم\nالزيارات: ${d.v}\nالطلبات: ${d.o}\nالتحصيلات: ${d.c} جنيه`);
   return screenHead('اليوم',e(new Date().toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'})))+`
@@ -335,12 +593,7 @@ function todayView(){
   </div>
   <h2>أعمال سريعة</h2>
   <div class="grid3">
-    <button class="tile" onclick="go('cov')"><span class="ti">📍</span>الزيارات</button>
-    <button class="tile" onclick="v={tab:'today',pg:'msg'};render()"><span class="ti">💬</span>رسائل</button>
-    <button class="tile" onclick="v={tab:'today',pg:'trk'};render()"><span class="ti">🛣</span>خط السير</button>
-    <button class="tile" onclick="v={tab:'today',pg:'rep'};render()"><span class="ti">📈</span>التقارير</button>
     <a class="tile" target="_blank" rel="noopener" href="https://wa.me/?text=${rep}"><span class="ti">📤</span>تقرير واتساب</a>
-    <button class="tile" onclick="v={tab:'today',pg:'set'};render()"><span class="ti">⚙️</span>الإعدادات</button>
   </div>`}
 function setView(){return `${back("go('today')")}<h2>النسخ الاحتياطي</h2>
   <p class="mu">آخر نسخة: ${S.lb?dt(S.lb):'لسه مفيش'}</p>
@@ -399,7 +652,7 @@ function custCards(q){const sv=seenSet(),l=custFiltered(q);
   if(!l.length)return '<div class="empty"><div class="ico">🔎</div>'+(S.customers.length?'مفيش عملاء بالفلتر ده<button class="btn" onclick="cfl=\'all\';cnv=0;cq=\'\';render()">عرض كل العملاء</button>':'لسه مفيش عملاء<button class="btn" onclick="v={tab:\'cust\',addc:1};render()">➕ اضغط هنا لإضافة أول عميل</button>')+'</div>';
   return l.map(c=>{const b=bal(c.id),seen=sv.has(c.id),sub=[c.shop,c.village,c.mz].filter(Boolean).join(' • ')||'—';
     const pill=b>0?`<span class="pill red">عليه ${e(M(b))}</span>`:b<0?`<span class="pill grn">ليه ${e(M(-b))}</span>`:'';
-    return `<div class="item"><button class="itm-main" onclick="open_('${c.id}')">${avatar(c.name,c.mz)}<span class="grow"><span class="nm">${e(c.name)}</span><span class="sb">${e(sub)}${seen?'':' • 🔴 لم يُزر'}</span></span>${pill}</button>${c.phone?`<a class="icobtn" href="tel:${e(c.phone)}" aria-label="اتصال ب${e(c.name)}">📞</a>`:''}</div>`}).join('')}
+    return `<div class="item"><button class="itm-main" onclick="open_('${c.id}')">${avatar(c.name,c.mz)}<span class="grow"><span class="nm">${e(c.name)}</span><span class="sb">${e(sub)}${seen?'':' • 🔴 لم يُزر'}</span></span>${pill}</button><a class="icobtn" target="_blank" rel="noopener" href="${e(navHref(c))}" aria-label="وصّلني ل${e(c.name)}">🧭</a>${c.phone?`<a class="icobtn" href="tel:${e(c.phone)}" aria-label="اتصال ب${e(c.name)}">📞</a>`:''}</div>`}).join('')}
 var _fct;function fc(q){cq=q;clearTimeout(_fct);_fct=setTimeout(()=>{const el=$('list');if(el)el.innerHTML=custCards(cq)},180)}
 function custList(){const cnt=S.customers.length,debts=S.customers.filter(c=>bal(c.id)>0).length,sv=seenSet(),nev=S.customers.filter(c=>!sv.has(c.id)).length;
   const chip=(k,l,n)=>`<button class="chip${cfl===k?' on':''}" onclick="cfl='${k}';cnv=0;render()">${l}${n!==undefined?' ('+n+')':''}</button>`;
@@ -473,10 +726,10 @@ function colAdd(cid,n){colAmt=String(r2((num(colAmt)||0)+n));colSheet(cid)}
 function colAll(cid){colAmt=String(r2(Math.max(bal(cid),0)));colSheet(cid)}
 function colDo(cid){const a=r2(num(colAmt)||0);if(!(a>0))return toast('اكتب مبلغ الأول');
   S.ledger.push({id:uid(),cid,type:'PAID',amt:a,t:Date.now(),note:'تحصيل'});autoVisit(cid);save();colAmt='';closeSheet();toast('تم تسجيل '+M(a));render()}
-function delPay(id){if(!confirm('حذف التحصيل ده؟ الرصيد هيتعدّل'))return;S.ledger=S.ledger.filter(l=>l.id!==id);save();toast('تم الحذف');render()}
-function delCust(id){if(!confirm('حذف العميل وكل طلباته وحساباته نهائيًا؟'))return;
+function delPay(id,_ok){if(!_ok){askSheet('تحذف التحصيل ده؟','الرصيد بتاع العميل هيتعدّل وهيزيد بنفس المبلغ.','احذف التحصيل',"delPay('"+id+"',1)");return}S.ledger=S.ledger.filter(l=>l.id!==id);save();toast('تم الحذف');render()}
+function delCust(id,_ok){if(!_ok){askSheet('تحذف العميل ده؟','هيتمسح العميل وكل طلباته وحساباته وزياراته نهائيًا، ومفيش رجوع.','احذف العميل نهائيًا',"delCust('"+id+"',1)");return}
   S.orders=S.orders.filter(o=>o.cid!==id);S.ledger=S.ledger.filter(l=>l.cid!==id);S.visits=S.visits.filter(x=>x.cid!==id);S.customers=S.customers.filter(c=>c.id!==id);save();toast('تم الحذف');go('cust')}
-function cancelO(oid){const o=S.orders.find(x=>x.id===oid);if(!o||o.cx||!confirm('تلغي الطلب ده؟ هيرجّع المخزون ويشيل الحساب المرتبط بيه'))return;
+function cancelO(oid,_ok){const o=S.orders.find(x=>x.id===oid);if(!o||o.cx)return;if(!_ok){askSheet('تلغي الطلب ده؟','المخزون هيرجع، والحساب المرتبط بالطلب هيتشال.','الغي الطلب',"cancelO('"+oid+"',1)");return}
   o.items.forEach(i=>{const p=P(i.pid);if(p)p.stock+=i.qty});S.ledger=S.ledger.filter(l=>l.oid!==oid);o.cx=true;save();toast('تم إلغاء الطلب');render()}
 function checkin(cid){S.visits.push({id:uid(),cid,t:Date.now()});save();toast('تم تسجيل الزيارة')}
 function navHref(c){if(c.lat!=null)return `https://www.google.com/maps/dir/?api=1&destination=${c.lat},${c.lng}`;
@@ -583,11 +836,11 @@ async function fillApprox(id){const c=C(id);if(!c||c.lat!=null||!c.village)retur
   const r=await villageLL(c.village,c.mz),c2=C(id);if(!c2||c2.lat!=null)return;
   if(r){c2.lat=r.lat;c2.lng=r.lng;c2.approx=1;c2.acc=0;save();toast('اتحدد موقع '+c2.village+' تقريبيًا');if(v.cid===id||(v.tab==='cust'&&!v.cedit&&!v.addc&&!v.imp&&!v.order))render()}
   else toast('مالقيتش '+c2.village+' على الخريطة. سجّل موقعه بإيدك من صفحة العميل')}
-function tourHref(g){let st=g.slice(0,10).map(x=>{const c=gll(x);return c?{ll:c.lat+','+c.lng,lat:c.lat,lng:c.lng}:{ll:[x.vl,x.mz==='بدون مركز'?'':x.mz,'بني سويف مصر'].filter(Boolean).join(' ')}});
+function tourHref(g){let st=g.slice(0,3).map(x=>{const c=gll(x);return c?{ll:c.lat+','+c.lng,lat:c.lat,lng:c.lng}:{ll:[x.vl,x.mz==='بدون مركز'?'':x.mz,'بني سويف مصر'].filter(Boolean).join(' ')}});
   if(st.length>2&&st.every(s=>s.lat!==undefined)){const H=homeLL(),r=[];let cur=H;if(!cur){cur=st.shift();r.push(cur)}while(st.length){let bi=0,bd=1e9;st.forEach((s,i)=>{const d=hav(cur,s);if(d<bd){bd=d;bi=i}});cur=st.splice(bi,1)[0];r.push(cur)}st=r}
-  const dest=st[st.length-1],w=st.slice(0,-1).map(s=>s.ll).join('|');
-  return 'https://www.google.com/maps/dir/?api=1&travelmode=driving'+originQ()+'&destination='+encodeURIComponent(dest.ll)+(w?'&waypoints='+encodeURIComponent(w):'')}
+  return gmDir(originV(),st.map(s=>s.ll))}
 const homeLL=()=>S.home&&S.home.lat!=null?{lat:S.home.lat,lng:S.home.lng}:null;
+const originV=()=>S.home?(S.home.lat!=null?(+S.home.lat).toFixed(6)+','+(+S.home.lng).toFixed(6):[S.home.n,S.home.mz?'مركز '+S.home.mz:'','بني سويف','مصر'].filter(Boolean).join('، ')):'';
 const originQ=()=>S.home?'&origin='+encodeURIComponent(S.home.lat!=null?S.home.lat+','+S.home.lng:[S.home.n,S.home.mz?'مركز '+S.home.mz:'','بني سويف','مصر'].filter(Boolean).join('، ')):'';
 async function homeGeo(){const h=S.home;if(!h||h.lat!=null||navigator.onLine===false||(h.miss&&Date.now()-h.miss<6048e5))return;const r=await geoVillage(h.n,h.mz);if(r){h.lat=r.lat;h.lng=r.lng;delete h.miss}else h.miss=Date.now();save()}
 async function setHome(){const n=(prompt('اسم القرية اللي بتنطلق منها دايمًا:',S.home.n)||'').trim();if(!n)return;const g=Object.entries(GZ).find(([z,l])=>l.some(x=>nk(x)===nk(n)));S.home={n,mz:g?g[0]:''};save();render();await homeGeo();render()}
@@ -618,7 +871,7 @@ function autoCheck(){if(!S.auto||!unl||Date.now()-(S.lastAuto||0)<12e5)return;S.
 function toggleAuto(){S.auto=!S.auto;save();render();if(S.auto)whereAmI()}
 function visitsHTML(cid){const vs=S.visits.filter(x=>x.cid===cid).sort((a,b)=>b.t-a.t);
   return '<h2>الزيارات</h2>'+(vs.length?`<p class="mu" style="margin-top:-8px">${vs.length} زيارة • آخر زيارة ${dt(vs[0].t)}</p>`+vs.slice(0,5).map(x=>`<div class="card stat" style="font-size:16px"><span>${dt(x.t)} <span class="mu">${x.auto===5?'• تسجيل أولي':x.auto===2?'• بالموقع':x.auto?'• تلقائي':''}</span></span><button class="qb" onclick="delVisit('${x.id}')">✖</button></div>`).join(''):'<p class="mu">لسه مفيش زيارات مسجلة</p>')}
-function delVisit(id){if(!confirm('تحذف الزيارة دي؟'))return;S.visits=S.visits.filter(x=>x.id!==id);save();render()}
+function delVisit(id,_ok){if(!_ok){askSheet('تحذف الزيارة دي؟','هتتشال من سجل زيارات العميل.','احذف الزيارة',"delVisit('"+id+"',1)");return}S.visits=S.visits.filter(x=>x.id!==id);save();render()}
 async function lookupVillage(){const vl=($('lv').value||'').trim(),mz=$('lm').value;if(!vl)return toast('اكتب اسم القرية');
   toast('بدوّر على '+vl+'...');const r=await geoVillage(vl,mz);if(!r)return toast('مالقيتش القرية دي على الخريطة. جرّب كتابة تانية أو اختار المركز');
   S.vc=S.vc||{};S.vc[nk(mz||'')+'|'+nk(vl)]=r;
@@ -996,8 +1249,8 @@ async function saveBulk(){const m=$('bm').value,mz=m||'بدون مركز',l=$('b
 function covCard(x){const i=covList.indexOf(x),[tx]=stTxt(x);
   const pc=x.st>=2?'red':x.st===1?'amb':'grn';
   return `<div class="item" style="display:block"><div class="shrow"><div style="min-width:0"><div class="nm">${e(gname(x))}</div><div class="sb">${x.cs.length?x.cs.length+' عميل':'من غير عملاء'}${x.last?' • آخر زيارة '+e(dt(x.last)):' • مفيش زيارة'}${x.cs.length?' • اتزار '+x.vis+' من '+x.cs.length:''}</div></div><span class="pill ${pc}">${e(tx)}</span></div>
-  <div class="row" style="margin-top:10px;gap:8px"><button class="btn t sm" onclick="markV(${i})">✅ زرتها النهارده</button><button class="btn t sm" onclick="agoV(${i})">📅 قبل كام يوم</button></div>
-  <div class="row" style="margin-top:6px;gap:8px"><a class="btn t sm" target="_blank" rel="noopener" href="${e(vhref(x))}">🧭 مسار</a>${x.cs.length?`<button class="btn t sm" onclick="showV(${i})">👥 العملاء</button>`:`<button class="btn t sm dg" onclick="delV(${i})">🗑 شيلها</button>`}</div></div>`}
+  <div style="margin-top:12px"><button class="btn tn" style="margin:0" onclick="markV(${i})">✅ زرتها النهارده</button></div>
+  <div class="row" style="margin-top:8px;gap:8px"><button class="btn t sm" onclick="agoV(${i})">📅 قبل كام يوم</button><a class="btn t sm" target="_blank" rel="noopener" href="${e(vhref(x))}">🧭 مسار</a>${x.cs.length?`<button class="btn t sm" onclick="showV(${i})">👥 العملاء</button>`:`<button class="btn t sm dg" onclick="delV(${i})">🗑 شيلها</button>`}</div></div>`}
 function covView(){covList=groups();const all=[...new Set([...MZ,'بدون مركز',...covList.map(x=>x.mz)])],L=cmk?covList.filter(x=>x.mz===cmk):covList,own=L.filter(x=>x.cs.length),n=a=>own.filter(x=>a.includes(x.st)).length;
   const ord=(a,b)=>b.st-a.st||(b.days||0)-(a.days||0)||b.cs.length-a.cs.length;
   const sc={};own.filter(x=>x.st>=2&&x.mz!=='بدون مركز').forEach(x=>{sc[x.mz]=(sc[x.mz]||0)+(x.st===3?3:2)});
@@ -1013,8 +1266,7 @@ function covView(){covList=groups();const all=[...new Set([...MZ,'بدون مر�
   <select onchange="cmk=this.value;render()"><option value="">كل المراكز</option>${all.map(m=>`<option${m===cmk?' selected':''}>${m}</option>`).join('')}</select>
   <div class="row"><div class="card" style="text-align:center;padding:10px"><div class="red" style="font-size:28px;font-weight:700">${n([3])}</div><div class="mu">لم تُزر خالص</div></div><div class="card" style="text-align:center;padding:10px"><div class="red" style="font-size:28px;font-weight:700">${n([2])}</div><div class="mu">متأخرة</div></div><div class="card" style="text-align:center;padding:10px"><div class="grn" style="font-size:28px;font-weight:700">${n([0,1])}</div><div class="mu">تمام</div></div></div>
   <p class="mu" style="margin-top:-2px">الأرقام دي لقرى عملائك. القرية بتتحسب متزارة لو زرت أي عميل فيها أو عملت له طلب أو تحصيل. المدة المطلوبة: كل ${S.cyc} يوم.</p>
-  ${nv||nl?`<div class="card"><b>🚀 تجهيز العملاء القدام (مرة واحدة)</b><p class="mu" style="margin:6px 0">${nv} عميل من غير زيارة مسجلة، و${nl} من غير موقع. الزرار بيسجّل لكل واحد زيارة واحدة تمت بالفعل (بتاريخ انت بتحدده)، ويحط موقعه التقريبي من قريته على الخريطة (محتاج إنترنت).</p><button class="btn" style="margin:0" onclick="setupOld()">🚀 جهّز العملاء القدام</button></div>`:''}
-  ${tour.length?`<h2>جولة النهارده المقترحة${bm?': '+bm:''}</h2><p class="mu" style="margin-top:-8px">أكتر قرى عملاء محتاجة زيارة في المركز ده</p>${tour.length>1?`<a class="btn" target="_blank" rel="noopener" href="${e(tourHref(tour))}">🧭 مسار الجولة كلها (${tour.length} قرى) من ${S.home?e(S.home.n):'موقعك'}</a><button class="btn t" onclick="showTour()">🗺 الجولة على خريطة التطبيق (كل العملاء)</button>`:''}`+tour.map(covCard).join(''):(own.length?'<p class="mu">كل قرى عملائك تمام 🎉</p>':'<p class="mu">ضيف عملاء الأول.</p>')}
+  ${tour.length?`<h2>جولة النهارده المقترحة${bm?': '+bm:''}</h2><p class="mu" style="margin-top:-8px">أكتر قرى عملاء محتاجة زيارة في المركز ده</p>${tour.length>1?`<button class="btn t" data-href="${e(tourHref(tour))}" data-n="${tour.length}" data-from="${S.home?e(S.home.n):'موقعك'}" onclick="routeSheet(this)">🧭 مسار الجولة (${tour.length} قرى)</button>`:''}`+tour.map(covCard).join(''):(own.length?'<p class="mu">كل قرى عملائك تمام 🎉</p>':'<p class="mu">ضيف عملاء الأول.</p>')}
   ${fresh.length?'<h2>قرى جديدة تزورها</h2><p class="mu" style="margin-top:-8px">لسه مفيهاش عملاء ومزرتهاش</p>'+fresh.map(covCard).join(''):''}
   ${all.filter(m=>L.some(x=>x.mz===m)).map(m=>{const gl=L.filter(x=>x.mz===m).sort((a,b)=>(b.cs.length>0)-(a.cs.length>0)||ord(a,b)),o=gl.filter(x=>x.cs.length);return `<details class="card"${cmk?' open':''}><summary style="min-height:44px;font-weight:700">${m} <span class="mu">• ${gl.length} قرية • 🔴 ${o.filter(x=>x.st===3).length} • 🟠 ${o.filter(x=>x.st===2).length}</span></summary>${gl.map(covCard).join('')}</details>`}).join('')}
   <button class="btn t" onclick="v={tab:'cov',bulk:1};render()">➕ إضافة قرى للمتابعة</button>
@@ -1060,8 +1312,9 @@ const hav=(a,b)=>{const r=x=>x*Math.PI/180,h=Math.sin(r(b.lat-a.lat)/2)**2+Math.
 let rad=2,mk='';const MC=['#2e7d32','#1565c0','#ef6c00','#8e24aa','#c62828','#00838f','#6d4c41','#455a64'],mcol=c=>c.mz&&MZ.includes(c.mz)?MC[MZ.indexOf(c.mz)]:'#888';
 function parseLL(s){s=(s||'').trim();const m=s.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/)||s.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/)||s.match(/[?&](?:q|ll|query|destination)=(-?\d+\.\d+)(?:,|%2C)(-?\d+\.\d+)/i)||s.match(/^(-?\d+\.\d+)\s*[,،]\s*(-?\d+\.\d+)$/);return m?{lat:+m[1],lng:+m[2]}:null}
 function setLoc(id){const t=(prompt('الصق إحداثيات المكان أو رابط طويل من الخرائط (مثال: 28.9101, 31.0902)')||'').trim();if(!t)return;const c=C(id),ll=parseLL(t);if(!ll)return toast('مش لاقي إحداثيات في النص ده');c.lat=ll.lat;c.lng=ll.lng;c.approx=0;if(/^https?:/i.test(t))c.link=t;save();toast('تم حفظ الموقع');render()}
-const wp=c=>c.lat!=null?c.lat+','+c.lng:[c.shop||c.name,c.village,c.mz,'بني سويف'].filter(Boolean).join(' ');
-function routeHref(l){l=l.slice(0,10);const w=l.slice(0,-1).map(wp).join('|');return 'https://www.google.com/maps/dir/?api=1&travelmode=driving'+originQ()+'&destination='+encodeURIComponent(wp(l[l.length-1]))+(w?'&waypoints='+encodeURIComponent(w):'')}
+const gmDir=(o,pts)=>'https://www.google.com/maps/dir/'+[o||''].concat(pts).map(x=>encodeURIComponent(String(x)).replace(/%2C/g,',').replace(/%20/g,'+')).join('/')+'/';
+const wp=c=>c.lat!=null?(+c.lat).toFixed(6)+','+(+c.lng).toFixed(6):[c.shop||c.name,c.village,c.mz,'بني سويف'].filter(Boolean).join(' ');
+function routeHref(l){l=l.slice(0,3);return gmDir(originV(),l.map(wp))}
 function plot(l){
  if(!l.length)return '<div class="card mu">لسه مفيش عملاء ليهم إحداثيات. افتح عميل واضغط "إضافة إحداثيات الموقع".</div>';
  const grp=Object.values(l.reduce((m,c)=>{const k=c.lat.toFixed(4)+','+c.lng.toFixed(4);(m[k]=m[k]||[]).push(c);return m},{}));
@@ -1076,8 +1329,8 @@ function mapView(){
  const cl=near(w);
  return `<h2>العملاء على الخريطة</h2><select onchange="mk=this.value;render()"><option value="">كل المراكز</option>${MZ.map(m=>`<option${m===mk?' selected':''}>${m}</option>`).join('')}</select>${plot(w.concat(vp))}${all.length>w.length?`<p class="mu">${all.length-w.length} عميل من غير إحداثيات مش ظاهرين في الرسم</p>`:''}
  <h2>عملاء جمب بعض</h2><select onchange="rad=+this.value;render()">${[1,2,5,10].map(r=>`<option value="${r}"${r===rad?' selected':''}>في حدود ${r} كم</option>`).join('')}</select>
- ${cl.map(x=>`<div class="card"><b>${x.length} عملاء قريبين</b>${x.map(rowC).join('')}<a class="btn t" target="_blank" rel="noopener" style="margin:8px 0 0" href="${e(routeHref(x))}">🧭 مسار لكلهم (أول 10)</a></div>`).join('')||'<p class="mu">مفيش عملاء قريبين في النطاق ده، أو لسه مضفتش إحداثيات.</p>'}
- <h2>حسب المركز</h2>${Object.entries(g).sort((a,b)=>b[1].length-a[1].length).map(([k,x])=>`<div class="card"><b>${e(k)}</b> <span class="mu">(${x.length})</span>${x.map(rowC).join('')}<a class="btn t" target="_blank" rel="noopener" style="margin:8px 0 0" href="${e(routeHref(x))}">🧭 مسار لعملاء ${e(k)} (أول 10)</a></div>`).join('')||'<p class="mu">ضيف عملاء الأول.</p>'}`}
+ ${cl.map(x=>`<div class="card"><b>${x.length} عملاء قريبين</b>${x.map(rowC).join('')}<a class="btn t" target="_blank" rel="noopener" style="margin:8px 0 0" href="${e(routeHref(x))}">🧭 مسار لأول 3 منهم</a></div>`).join('')||'<p class="mu">مفيش عملاء قريبين في النطاق ده، أو لسه مضفتش إحداثيات.</p>'}
+ <h2>حسب المركز</h2>${Object.entries(g).sort((a,b)=>b[1].length-a[1].length).map(([k,x])=>`<div class="card"><b>${e(k)}</b> <span class="mu">(${x.length})</span>${x.map(rowC).join('')}<a class="btn t" target="_blank" rel="noopener" style="margin:8px 0 0" href="${e(routeHref(x))}">🧭 مسار لعملاء ${e(k)} (أول 3)</a></div>`).join('')||'<p class="mu">ضيف عملاء الأول.</p>'}`}
 // ===== أسعار فورتس + مخزون افتتاحي =====
 const PL2=[
  ['فولتان سيرس',[['400 جرام',275],['800 جرام',530]]],
@@ -1160,9 +1413,8 @@ function polish(){
 const _render=render;render=function(){_render();polish()};
 document.addEventListener('click',e=>{if(e.target.closest('button,.tile,.chip,a.icobtn'))hap(8)},true);
 let TOUR=[],LM=null;
-function gmUrls(st){const o=[];for(let i=0;i<st.length;i+=9){const ch=st.slice(i,i+9),d=wp(ch[ch.length-1]),w=ch.slice(0,-1).map(wp).join('|');
-  o.push('https://www.google.com/maps/dir/?api=1&travelmode=driving'+(i?'&origin='+encodeURIComponent(wp(st[i-1])):originQ())+'&destination='+encodeURIComponent(d)+(w?'&waypoints='+encodeURIComponent(w):''))}return o}
-function gmLinks(st){const u=gmUrls(st);return u.map((x,i)=>`<a class="btn" target="_blank" rel="noopener" href="${e(x)}">🧭 ${u.length>1?'الجزء '+(i+1)+' من '+u.length+' • ':''}افتح في جوجل مابس (${Math.min(9,st.length-i*9)} عميل)</a>`).join('')}
+function gmUrls(st){const o=[];for(let i=0;i<st.length;i+=3){const ch=st.slice(i,i+3).map(wp);o.push(gmDir(i?wp(st[i-1]):originV(),ch))}return o}
+function gmLinks(st){const u=gmUrls(st);return u.map((x,i)=>`<a class="btn" target="_blank" rel="noopener" href="${e(x)}">🧭 ${u.length>1?'الجزء '+(i+1)+' من '+u.length+' • ':''}افتح في جوجل مابس (${Math.min(3,st.length-i*3)} عميل)</a>`).join('')}
 function tourStops(list){const cs=list.flatMap(x=>x.cs),rest=cs.filter(c=>c.lat!=null),n=cs.filter(c=>c.lat==null),r=[];let cur=homeLL();
   if(!cur&&rest.length){cur=rest.shift();r.push(cur)}
   while(rest.length){let bi=0,bd=1e9;rest.forEach((q,i)=>{const d=hav(cur,q);if(d<bd){bd=d;bi=i}});cur=rest.splice(bi,1)[0];r.push(cur)}
@@ -1357,10 +1609,10 @@ function agSuggest(){if(AGC&&Date.now()-AGC.t<15000)return AGC.l;
   L.sort((a,b)=>b.p-a.p);AGC={t:Date.now(),l:L};return L}
 function agSugHtml(l,n){if(!l.length)return '<div class="mu" style="padding:6px 0">مفيش اقتراحات دلوقتي، كل حاجة ماشية تمام 👌</div>';
   return `<div class="agsg"><div class="agsgh">💡 المساعد بيقترح</div>`+l.slice(0,n).map(x=>`<div class="sg"><div class="sgi">${x.ic}</div><div class="grow"><b>${x.t}</b><div class="sb">${x.d}</div><div class="row">${x.b}<button class="btn t sm" onclick="agDismiss('${x.id}')">تجاهل</button></div></div></div>`).join('')+(l.length>n?`<button class="btn t sm" onclick="agOpen()">كل الاقتراحات (${l.length})</button>`:'')+'</div>'}
-const _agr=agRefresh;agRefresh=function(){_agr();const f=$('agfab');if(!f)return;let l=[];try{l=agSuggest()}catch(_){}f.dataset.n=l.length||'';
+const _agr=agRefresh;agRefresh=function(){_agr();const f=$('agfab');if(!f)return;let l=[];try{l=agSuggest()}catch(_){}f.dataset.n='';
   if(document.body.classList.contains('agopen')&&aiMsgs.length<=AG0)$('agr').innerHTML=agSugHtml(l,8)};
 const _p4=polish;polish=function(){_p4();const mn=$('main');if(!mn||v.pg||v.cid||!unl||!(v.tab==='cov'||v.tab==='today')||mn.querySelector('.agsg'))return;
-  const a=mn.querySelector('.qa')||mn.querySelector('.sh');if(!a)return;let l=[];try{l=agSuggest()}catch(_){}if(l.length)a.insertAdjacentHTML('afterend',agSugHtml(l,3))};
+  const a=mn.querySelector('.qa')||mn.querySelector('.sh');if(!a)return;let l=[];try{l=agSuggest()}catch(_){}/* suggestion cards removed from screens; still reachable inside the assistant panel (💡 chip) */};
 const _agc2=agChips;agChips=function(){return '<button onclick="AG0=aiMsgs.length;agRefresh()">💡 اقتراحاتي</button>'+_agc2()};
 const AXNW=(()=>{const m={'واحد':1,'واحدة':1,'اتنين':2,'اثنين':2,'تنين':2,'تلاتة':3,'ثلاثة':3,'اربعة':4,'أربعة':4,'خمسة':5,'ستة':6,'سبعة':7,'تمانية':8,'ثمانية':8,'تسعة':9,'عشرة':10,'عشرين':20,'تلاتين':30,'ثلاثين':30,'اربعين':40,'أربعين':40,'خمسين':50,'ستين':60,'سبعين':70,'تمانين':80,'ثمانين':80,'تسعين':90,'مية':100,'مئة':100,'ميتين':200,'مائتين':200,'تلتمية':300,'تلاتمية':300,'ربعمية':400,'خمسمية':500,'ستمية':600,'سبعمية':700,'تمنمية':800,'تسعمية':900,'الف':1000,'ألف':1000,'الاف':1000,'آلاف':1000,'الفين':2000};const o={};Object.keys(m).forEach(k=>o[anorm(k)]=m[k]);return o})();
 function axAmount(s){s=String(s||'').replace(/\d{9,}/g,' ');const d=s.match(/\d{1,8}(?:\.\d+)?/);if(d)return parseFloat(d[0]);
@@ -1925,7 +2177,7 @@ function axMorningHtml(dismiss){const m=axMorningData(),h=new Date().getHours();
   <div class="axl">💵 تحصيل متوقع النهارده: <b>${axMoney(m.exp)}</b>${m.debt?' <span class="mu">من مديونيات '+axMoney(m.debt)+' على المسار (تقدير من دفعاتهم السابقة)</span>':''}</div>
   ${m.yc?`<div class="axl mu">امبارح اتحصّل ${axMoney(m.yc)}</div>`:''}
   <div class="axl">📦 ${m.so.length?'هتخلص قريب: '+m.so.map(x=>e(x.p.name)+' (يكفي '+Math.max(0,Math.floor(x.left))+' يوم)').join('، '):'مفيش منتج هيخلص خلال 10 أيام'}${m.low?' • '+m.low+' تحت الحد':''}</div>
-  <div class="row" style="margin-top:8px;flex-wrap:wrap"><button class="btn sm" onclick="agDo('نظم زيارات النهارده')">📋 الخطة</button><button class="btn t sm" onclick="agDo('مسار مثالي')">🛣 المسار</button>${dismiss?'<button class="btn t sm" onclick="axMornDone()">تمام ✔</button>':''}</div></div>`}
+  <div class="row" style="margin-top:8px;flex-wrap:wrap">${dismiss?'<button class="btn t sm" onclick="axMornDone()">تمام ✔</button>':''}</div></div>`}
 function axMornDone(){S.morn=day0();save();render()}
 const BKC='fs_bk',BKL='fs_bk_last';let bkT=null,bkDirty=false,bkMsg='',bkSnaps=[];
 const bkCfg=()=>{try{return JSON.parse(localStorage.getItem(BKC))||{}}catch(_){return{}}},bkSet=c=>{try{localStorage.setItem(BKC,JSON.stringify(c))}catch(_){}};
@@ -1949,7 +2201,7 @@ async function bkCloudGet(){const c=bkCfg();if(!c.gid)throw new Error('مفيش 
 function bkValid(o){return o&&typeof o==='object'&&Array.isArray(o.customers)&&Array.isArray(o.products)&&Array.isArray(o.orders)&&Array.isArray(o.ledger)}
 async function bkApply(txt,label){let o;try{o=JSON.parse(txt)}catch(_){return toast('الملف تالف')}if(!bkValid(o))return toast('الملف مش نسخة صالحة');
   if(!confirm('هتسترجع '+label+' ('+o.customers.length+' عميل، '+o.orders.length+' طلب).\nبياناتك الحالية هتتحفظ كنسخة قبل الاسترجاع. تكمّل؟'))return;
-  try{await bkSnap(true)}catch(_){}try{localStorage.setItem(K,txt)}catch(_){return toast('تعذر الكتابة على المتصفح')}location.reload()}
+  try{await bkSnap(true)}catch(_){}try{localStorage.setItem(K,txt);localStorage.setItem('fs_ts',String(Date.now()))}catch(_){return toast('تعذر الكتابة على المتصفح')}bootReady=false;/* 1) block any late save() so it can't overwrite the restored data */try{await Promise.race([idbPut({k:'S',ts:Date.now(),d:txt}),new Promise(r=>setTimeout(r,800))])}catch(_){}/* 2) refresh the internal mirror too, else the boot check would put the OLD data back */location.reload()}
 async function bkRun(manual){let did=[];try{if(await bkSnap(manual))did.push('محلية')}catch(_){}
   const c=bkCfg();if(c.token&&c.pass&&navigator.onLine!==false&&(manual||bkDirty&&Date.now()-(c.last||0)>3e5)){try{await bkCloud();bkDirty=false;did.push('سحابية')}catch(err){const c2=bkCfg();c2.err=err.message;bkSet(c2);if(manual)bkMsg='❌ '+err.message}}
   if(manual&&did.length)bkMsg='✅ اتحفظت نسخة '+did.join(' و');if(manual){bkSnaps=await bkAll().catch(()=>[]);render()}}
@@ -1977,7 +2229,7 @@ function bkView(){const c=bkCfg(),a=bkAge();
   <div class="card mu">على الآيفون: ضيف التطبيق للشاشة الرئيسية. سفاري بيمسح بيانات المواقع اللي مش مثبّتة بعد أسبوع من عدم الاستخدام.</div>`}
 const _mv6=mapView;mapView=function(){return v.aicfg?axCfgView():v.bk?(bkAll().then(l=>{if(JSON.stringify(l.map(x=>x.t))!==JSON.stringify(bkSnaps.map(x=>x.t))){bkSnaps=l;if(v.bk)render()}}).catch(()=>{}),bkView()):_mv6()};
 const _agc5=agChips;agChips=function(){return _agc5()+`<button onclick="agClose();CFGD=null;CFGMSG='';v={tab:'map',aicfg:1};render()">⚙️ مزوّد الذكاء</button><button onclick="agClose();v={tab:'map',bk:1};render()">💾 النسخ الاحتياطي</button><button onclick="agAsk('تقرير الصباح')">☀️ تقرير الصباح</button>`};
-const _p5=polish;polish=function(){_p5();const mn=$('main');if(!mn||v.pg||v.cid||!unl||!(v.tab==='cov'||v.tab==='today'))return;const a=mn.querySelector('.qa')||mn.querySelector('.sh');if(!a)return;
+const _p5=polish;polish=function(){_p5();const mn=$('main');if(!mn||v.pg||v.cid||!unl||v.tab!=='today')return;const a=mn.querySelector('.qa')||mn.querySelector('.sh');if(!a)return;
   try{let h='';if(!mn.querySelector('.morn')&&(S.morn||0)!==day0()&&S.customers.length)h+=axMorningHtml(true);if(!mn.querySelector('.bkb'))h+=bkBanner().replace('class="alert amb"','class="alert amb bkb"');if(h)a.insertAdjacentHTML('afterend',h)}catch(_){}};
 const _aiLocal6=aiLocal;aiLocal=function(q){const n=anorm(q);
   if(/(تقرير الصبح|تقرير الصباح|صباح الخير|ملخص الصباح)/.test(n))return axMorningHtml(false);
@@ -3589,12 +3841,141 @@ setTimeout(axCheckShared,1500);
 
 console.log('✅ Image sharing + Web Share Target loaded');
 /* ============================================================ */
+// ===== تصدير كل العملاء كجهات اتصال (vCard) بضغطة واحدة =====
+function vcfEsc(s){return String(s==null?'':s).replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/;/g,'\\;').replace(/,/g,'\\,')}
+function buildVcf(){
+  const L=S.customers.filter(c=>c&&c.name&&waNum(c.phone).length>=10);
+  const skipped=S.customers.length-L.length;
+  const txt=L.map(c=>{
+    const tel='+'+waNum(c.phone);
+    return ['BEGIN:VCARD','VERSION:3.0','FN:'+vcfEsc(c.name),'N:'+vcfEsc(c.name)+';;;;',
+      c.shop?'ORG:'+vcfEsc(c.shop):'','TEL;TYPE=CELL:'+tel,
+      c.mz?'X-MARKAZ:'+vcfEsc(c.mz):'',c.village?'X-VILLAGE:'+vcfEsc(c.village):'',
+      c.note?'NOTE:'+vcfEsc(c.note):'','END:VCARD'].filter(Boolean).join('\r\n')}).join('\r\n')+'\r\n';
+  return{txt,n:L.length,skipped};
+}
+async function exportVcf(){
+  const r=buildVcf();
+  if(!r.n)return toast('مفيش عملاء عندهم أرقام تليفون');
+  const blob=new Blob([r.txt],{type:'text/vcard;charset=utf-8'});
+  const name='عملائي.vcf';
+  const standalone=!!(navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches));
+  try{
+    const f=new File([blob],name,{type:'text/vcard'});
+    if(standalone&&navigator.share&&navigator.canShare&&navigator.canShare({files:[f]})){
+      await navigator.share({files:[f]});
+      return toast('اختار "حفظ في الملفات" وبعدين افتح الملف واضغط "إضافة الكل"');
+    }
+  }catch(e){if(e&&e.name==='AbortError')return}
+  const url=URL.createObjectURL(blob);
+  toast('جهّزت '+r.n+' جهة اتصال'+(r.skipped?' (تجاهلت '+r.skipped+' بدون رقم)':'')+'. اضغط "إضافة الكل" لما تظهر');
+  setTimeout(()=>{const w=window.open(url,'_blank');if(!w)location.href=url},400);
+}
+
 try{render()}catch(_){try{polish()}catch(_){}}
 </script>
-<script src="js/cloud.js?v=2"></script>
-<script src="js/ai-gw.js?v=7"></script>
+<script src="js/cloud.js?v=3"></script>
+<script src="js/ai-gw.js?v=9"></script>
+<script src="js/export.js?v=1"></script>
 <script src="js/route.js?v=7"></script>
 <script src="js/wa.js?v=1"></script>
-<script src="js/pro.js?v=1"></script>
+<script>
+/* === Tour hub add-on (non-destructive: overrides only, original code untouched) === */
+try{(function(){
+const DK='hubdone_'+new Date().toISOString().slice(0,10);
+const gd=()=>{try{return JSON.parse(localStorage.getItem(DK)||'[]')}catch(_){return[]}};
+const sd=a=>{try{localStorage.setItem(DK,JSON.stringify(a))}catch(_){}};
+let K=[],gps=null;
+const ll=a=>{const c=a.find(c=>c.lat!=null);return c?{lat:+c.lat,lng:+c.lng}:null};
+const nm=x=>x.a[0].village||x.a[0].name;
+function places(st){const m=new Map();st.forEach(c=>{const k=wp(c);if(!m.has(k))m.set(k,[]);m.get(k).push(c)});
+ let g=[...m.entries()].map(([k,a])=>({k,a,p:ll(a)}));
+ if(gps){const w=g.filter(x=>x.p),n=g.filter(x=>!x.p),r=[];let cur=gps;while(w.length){let bi=0,bd=1e9;w.forEach((q,i)=>{const d=hav(cur,q.p);if(d<bd){bd=d;bi=i}});const q=w.splice(bi,1)[0];r.push(q);cur=q.p}g=r.concat(n)}
+ return g}
+// verified-safe link builders: no repeated points
+routeHref=function(l){return gmDir(originV(),[...new Set(l.map(wp))].slice(0,3))};
+gmUrls=function(st){const u=[...new Set(st.map(wp))],o=[];for(let i=0;i<u.length;i+=3)o.push(gmDir(i?u[i-1]:originV(),u.slice(i,i+3)));return o};
+window.hubDone=i=>{const d=gd(),k=K[i],j=d.indexOf(k);j<0?d.push(k):d.splice(j,1);sd(d);render()};
+window.hubReset=()=>{sd([]);render()};
+window.hubGps=()=>{if(!navigator.geolocation)return toast('الجهاز مش بيدعم تحديد الموقع');toast('بحدد موقعك...');navigator.geolocation.getCurrentPosition(p=>{gps={lat:p.coords.latitude,lng:p.coords.longitude};render()},()=>toast('مقدرتش أحدد موقعك'),{enableHighAccuracy:true,timeout:10000})};
+window.hubTour=()=>{if(!TOUR||!TOUR.length){try{covView()}catch(_){}}showTour()};
+gmLinks=function(st){
+ const g=places(st),d=gd(),left=g.filter(x=>!d.includes(x.k)),nx=left.slice(0,3);K=g.map(x=>x.k);
+ const lp=g.find(x=>x.k===d[d.length-1]),o=lp&&lp.p?lp.p.lat.toFixed(6)+','+lp.p.lng.toFixed(6):originV();
+ const url=nx.length?gmDir(o,nx.map(x=>x.k)):'';
+ let km=0,prev=gps||homeLL();left.forEach(x=>{if(x.p){if(prev)km+=hav(prev,x.p);prev=x.p}});km=Math.round(km*1.3);const mi=Math.round(km/35*60);
+ const wt='https://wa.me/?text='+encodeURIComponent('جولة النهارده:\n'+left.map((x,i)=>(i+1)+'. '+nm(x)+': '+x.a.map(c=>c.name).join('، ')).join('\n'));
+ const rw=g.map((x,i)=>{const dn=d.includes(x.k),dest=x.p?'https://www.google.com/maps/dir/?api=1&travelmode=driving&destination='+x.k:navHref(x.a[0]);
+  return `<div class="card" style="margin:8px 0;${dn?'opacity:.5':''}"><div class="stat" style="font-size:16px;align-items:flex-start"><span><b>${e(nm(x))}</b>${x.a[0].approx?' <span class="mu">• موقع تقريبي</span>':''}<br>${x.a.map(c=>`<span class="mu" style="cursor:pointer;line-height:2" onclick="open_('${c.id}')">• ${e(c.name)}</span>`).join('<br>')}</span><span style="display:flex;gap:6px;flex:none"><a class="btn t sm" style="width:auto;padding:8px 12px;margin:0" target="_blank" rel="noopener" href="${e(dest)}">🧭</a><button class="btn sm" style="width:auto;padding:8px 12px;margin:0" onclick="hubDone(${i})">${dn?'↩':'✔'}</button></span></div></div>`});
+ return `<div class="card" style="margin:10px 0"><div style="font-size:17px"><b>${left.length}</b> مكان باقي من ${g.length}</div><div class="mu" style="margin:4px 0 10px">${left.reduce((s,x)=>s+x.a.length,0)} عميل${km?' • حوالي '+km+' كم • '+mi+' دقيقة قيادة (تقريبي)':''}</div>`
+  +(url?`<a class="btn" target="_blank" rel="noopener" href="${e(url)}">🚀 ابدأ: أقرب ${nx.length} أماكن</a>`:'<div class="mu">خلّصت كل الأماكن 🎉</div>')
+  +`<div class="row" style="gap:8px;margin-top:8px"><a class="btn t sm" target="_blank" rel="noopener" href="${e(wt)}">📤 واتساب</a><button class="btn t sm" onclick="hubReset()">↺ من الأول</button></div></div>`+rw.filter((_,i)=>nx.includes(g[i])).join('')+(g.length>nx.length?`<details class="card" style="margin:8px 0"><summary style="cursor:pointer">باقي الأماكن (${g.length-nx.length})</summary>${rw.filter((_,i)=>!nx.includes(g[i])).join('')}</details>`:'')};
+const hubCompact=h=>{let n=0;const cut=h.indexOf('<h2>حسب المركز</h2>');
+ const o=h.replace(/<div class="card">(<b>(?:(?!<div class="card">)[\s\S])*?<\/b>(?: <span class="mu">\([^<]*\)<\/span>)?)((?:(?!<div class="card">)[\s\S])*?)(<a class="btn t"[^>]*>🧭[^<]*<\/a>)<\/div>/g,(m,t,r,b,off)=>{const hid=off<cut&&++n>5;return `<details class="card${hid?' hubx':''}" style="padding:12px 14px;${hid?'display:none':''}"><summary style="cursor:pointer;list-style:none;display:flex;justify-content:space-between">${t}<span class="mu">‹ التفاصيل</span></summary>${r}${b}</details>`});
+ return n>5?o.replace('<h2>حسب المركز</h2>',`<button class="btn t" onclick="document.querySelectorAll('.hubx').forEach(x=>x.style.display='');this.remove()">عرض باقي المجموعات (${n-5})</button><h2>حسب المركز</h2>`):o};
+// one switcher bar across all map/route/tour screens (old screens kept, nothing removed)
+const _m=mapView;
+mapView=function(){const h=_m();if(v.bk||v.hub)return h;const a=v.rte?'r':v.tour?'t':'m';
+ const c=(k,t,f)=>`<button onclick="${f}" style="flex:none;white-space:nowrap;border:0;border-radius:20px;padding:10px 14px;font:inherit;cursor:pointer;${a===k?'background:var(--pr);color:var(--prt)':'background:var(--surf);color:var(--tx)'}">${t}</button>`;
+ return `<div style="display:flex;gap:8px;overflow-x:auto;padding:6px 0 10px">${c('r','🧭 الجولة الذكية',"v={tab:'map',rte:1};render()")}${c('t','🗺 أماكن الجولة',"hubTour()")}${c('m','👥 العملاء على الخريطة',"v={tab:'map'};render()")}</div>`+(a==='m'?hubCompact(h):h)};
+// one entry tile in "المزيد" instead of two
+const _mo=moreView;
+moreView=function(){let h=_mo();h=h.replace(/<button class="tile" onclick="go\('map'\)">[\s\S]*?<\/button>/,'').replace(/<button class="tile" onclick="v=\{tab:'map',rte:1\};render\(\)">[\s\S]*?<\/button>/,'');
+ return h.replace('<div class="grid2">','<div class="grid2"><button class="tile" onclick="v={tab:\'map\',rte:1};render()"><span class="ti">🧭</span>الجولة والخرائط</button>')};
+console.log('hub add-on ready');
+})()}catch(er){console.error('[hub add-on] failed, app continues unchanged:',er)}
+</script>
+<script>
+(function(){
+var P={
+'📍':'<path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0 1 18.5 10c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>',
+'🧭':'<path d="M3 11l18-8-8 18-2-8-8-2z"/>',
+'🗺':'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/>',
+'📞':'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+'💬':'<path d="M4 5h16v11H9l-5 4V5z"/>',
+'➕':'<path d="M12 5v14M5 12h14"/>',
+'✏':'<path d="M4 20l4-1 11-11-3-3L5 16l-1 4zM14 6l3 3"/>',
+'🗑':'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+'✅':'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>',
+'📅':'<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/>',
+'👥':'<circle cx="9" cy="8" r="3"/><path d="M3 19c.8-3 3-4.5 6-4.5s5.2 1.5 6 4.5"/><circle cx="17" cy="9" r="2.4"/><path d="M17 14.5c2 .2 3.4 1.5 4 3.5"/>',
+'🔎':'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',
+'💾':'<path d="M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6"/>',
+'📥':'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',
+'📤':'<path d="M12 16V5M7 9l5-5 5 5M5 20h14"/>',
+'⚙':'<path d="M5 7h9M18 7h1M5 17h1M10 17h9"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
+'📦':'<path d="M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8"/>',
+'📈':'<path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/>',
+'💰':'<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.8c0-1 1-1.6 2.5-1.6s2.5.6 2.5 1.6-1 1.5-2.5 2-2.5 1-2.5 2 1 1.6 2.5 1.6 2.5-.6 2.5-1.6"/>',
+'🛣':'<path d="M8 21 10 3M16 21 14 3M12 6v2M12 11v2M12 16v2"/>',
+'🖼':'<rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M4 16l5-5 4 4 3-3 4 4"/>',
+'🔄':'<path d="M20 11a8 8 0 0 0-14-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4l2-2M20 20v-5h-5"/>',
+'✕':'<path d="M6 6l12 12M18 6 6 18"/>',
+'🛒':'<path d="M3 4h3l2 11h10l2-8H7M10 20h.01M17 20h.01"/>',
+'📄':'<path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h7"/>',
+'💲':'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1"/>',
+'📘':'<path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h12"/>',
+'📋':'<path d="M8 5H6v16h12V5h-2M9 3h6v4H9z"/>',
+'🧹':'<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>',
+'🔒':'<path d="M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3"/>',
+'🌍':'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+'🎤':'<path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4"/>'
+};
+var A={'🔍':'🔎','✖':'✕','💵':'💰','🧾':'📄'};
+var K=Object.keys(P).concat(Object.keys(A));
+var RE=new RegExp('^('+K.map(function(x){return x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}).join('|')+')\uFE0F?');
+var SEL='.btn,.chip,.ti,.icobtn,.qb,summary,h2,.pill,.linkbtn,.ico,.qa button,.agchips button';
+function svg(k){k=A[k]||k;return '<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24">'+P[k]+'</svg></span>'}
+function fix(root){root.querySelectorAll(SEL).forEach(function(el){
+  if(el.dataset.ic)return;el.dataset.ic=1;
+  var n=el.firstChild;while(n&&n.nodeType===3&&!n.nodeValue.trim())n=n.nextSibling;
+  if(!n||n.nodeType!==3)return;
+  var t=n.nodeValue.replace(/^\s+/,''),m=t.match(RE);if(!m)return;
+  var w=document.createElement('span');w.innerHTML=svg(m[1]);
+  el.insertBefore(w.firstChild,n);n.nodeValue=t.slice(m[0].length).replace(/^\s+/,'')})}
+var raf=0,mo=new MutationObserver(function(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;fix(document.body)})});
+mo.observe(document.body,{childList:true,subtree:true});fix(document.body);
+})();
+</script>
 </body>
 </html>
