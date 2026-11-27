@@ -242,6 +242,33 @@
     } catch (er) { CL.snapMsg = '✘ ' + snapErr(er); }
     CL.snapBusy = false; redraw();
   };
+  // Restore: fetch the chosen snapshot, then hand it to the app's own bkApply() (validates, asks to confirm,
+  // saves the CURRENT data as a local backup first, then writes it and reloads).
+  CL.snapRestore = async function (id) {
+    if (CL.snapBusy) return; CL.snapBusy = true; CL.snapMsg = '⏳ بنزّل النسخة من السحابة…'; redraw();
+    try {
+      const r = await rpc('snapshot_get', { p_id: id || null });
+      if (!r || !r.data || !Array.isArray(r.data.customers)) throw new Error('النسخة تالفة أو مش كاملة');
+      CL.snapMsg = ''; CL.snapBusy = false; redraw();
+      // extra safety net in the cloud too (refused automatically if the phone is nearly empty)
+      try { await rpc('snapshot_put', { p_data: JSON.parse(JSON.stringify(S)), p_note: 'قبل الاسترجاع' }); } catch (_) {}
+      await bkApply(JSON.stringify(r.data), 'نسخة السحابة بتاريخ ' + new Date(r.taken_at).toLocaleString('ar-EG'));
+    } catch (er) { CL.snapMsg = '✘ ' + snapErr(er); }
+    CL.snapBusy = false; redraw();
+  };
+  // Daily silent auto-save: only when logged in + online, data looks sane, something changed, and the last auto-save is > 20h old.
+  CL.snapAuto = async function () {
+    try {
+      if (!cfg().rt || CL.snapBusy || (typeof navigator !== 'undefined' && navigator.onLine === false)) return;
+      if (!S || !Array.isArray(S.customers) || S.customers.length < 3) return;
+      let m = {}; try { m = JSON.parse(localStorage.getItem('fs_snap_auto') || '{}') || {}; } catch (_) {}
+      if (Date.now() - (m.t || 0) < 20 * 3600 * 1000) return;
+      if (m.dv !== undefined && m.dv === S.dv) return;
+      await rpc('snapshot_put', { p_data: JSON.parse(JSON.stringify(S)), p_note: 'تلقائي' });
+      try { localStorage.setItem('fs_snap_auto', JSON.stringify({ t: Date.now(), dv: S.dv })); } catch (_) {}
+      if (typeof v !== 'undefined' && v && v.cloud) CL.snapList();
+    } catch (_) { /* silent: it will retry next time the app opens */ }
+  };
   CL.compare = compare;
   CL.touch = function () { if (FLAGS.dualWrite) schedule(2500); };
   CL._test = { sync, diff, expected, rpc, cfg };
@@ -268,10 +295,10 @@
       <div class="mu">الباسورد مبيتحفظش على الجهاز، بنحفظ بس مفتاح جلسة.</div></div>`;
     if (logged && CL.snaps === null && !CL.snapBusy) { CL.snaps = []; setTimeout(() => CL.snapList(), 50); }
     const snapCard = !logged ? '' : `<div class="card"><b>💾 نسخ كاملة في السحابة</b>
-      <div class="mu" style="margin:6px 0">نسخة طبق الأصل من كل بياناتك (آخر 10 نسخ). بتحميك لو الموبايل ضاع أو اتمسح التطبيق. حفظ النسخة ما بيغيّرش حاجة في بياناتك.</div>
+      <div class="mu" style="margin:6px 0">نسخة طبق الأصل من كل بياناتك (آخر 10 نسخ). بتحميك لو الموبايل ضاع أو اتمسح التطبيق. حفظ النسخة ما بيغيّرش حاجة في بياناتك. وبتتحفظ لوحدها مرة كل يوم لو في تعديلات. «استرجع» بيستبدل بيانات الموبايل بالنسخة دي، وبيحفظ نسخة من الحالية الأول.</div>
       <button class="btn" ${CL.snapBusy ? 'disabled' : ''} onclick="CL.snapSave()">💾 احفظ نسخة دلوقتي في السحابة</button>
       ${CL.snapMsg ? '<div class="mu" style="margin:6px 0">' + esc(CL.snapMsg) + '</div>' : ''}
-      ${(CL.snaps || []).length ? '<div style="margin-top:8px">' + CL.snaps.map(x => '<div class="mu">• ' + new Date(x.taken_at).toLocaleString('ar-EG') + ' — ' + fmt((x.counts || {}).customers || 0) + ' عميل، ' + fmt((x.counts || {}).orders || 0) + ' طلب</div>').join('') + '</div>' : '<div class="mu">مفيش نسخ لسه.</div>'}</div>`;
+      ${(CL.snaps || []).length ? '<div style="margin-top:8px">' + CL.snaps.map(x => '<div class="row" style="align-items:center;gap:8px;margin:4px 0"><span class="mu grow">• ' + new Date(x.taken_at).toLocaleString('ar-EG') + (x.note ? ' (' + esc(x.note) + ')' : '') + ' — ' + fmt((x.counts || {}).customers || 0) + ' عميل، ' + fmt((x.counts || {}).orders || 0) + ' طلب</span><button class="btn t sm" style="margin:0;flex:none" onclick="CL.snapRestore(\'' + esc(x.id) + '\')">↩ استرجع</button></div>').join('') + '</div>' : '<div class="mu">مفيش نسخ لسه.</div>'}</div>`;
     const acts = !logged ? '' : `<div class="card">
       <button class="btn" onclick="CL.toggle()">${on ? '⏸ وقّف المزامنة' : '▶️ شغّل المزامنة'}</button>
       <button class="btn t" onclick="CL.syncNow()">🔄 زامن دلوقتي</button>
@@ -287,6 +314,7 @@
   }
 
   // ---------------- hooks (all guarded: a bug here must never break the app) ----------------
+  try { setTimeout(() => CL.snapAuto(), 12000); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') setTimeout(() => CL.snapAuto(), 4000); }); } catch (_) {}
   try {
     const _save = save;
     save = function () { const r = _save.apply(this, arguments); try { CL.touch(); } catch (_) {} return r; };
